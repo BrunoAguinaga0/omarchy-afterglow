@@ -112,6 +112,20 @@ done
 
 The fastfetch labels are in Spanish. If the user prefers English, translate the `key` values in `~/.config/fastfetch/config.jsonc` after copying.
 
+### 5b. Control panel shortcuts (`bindings.lua`)
+
+Super+Ctrl+N, B, A, D and P open the Wi‑Fi, Bluetooth, Audio, Display and Battery pages of the control panel instead of Omarchy's panels, which this design leaves out of the bar. Don't replace the file: append only the shortcut block, if it isn't there yet.
+
+```bash
+b=~/.config/hypr/bindings.lua
+bak "$b"
+touch "$b"
+grep -q 'bruno.controlpage' "$b" || sed -n '/^-- Panel de control propio/,$p' "$repo/config/hypr/bindings.lua" >> "$b"
+hyprctl reload >/dev/null; hyprctl configerrors
+```
+
+`hyprctl configerrors` must print nothing.
+
 ### 6. Terminal (`foot.ini`)
 
 Change only the font and padding; the rest of the file belongs to the user:

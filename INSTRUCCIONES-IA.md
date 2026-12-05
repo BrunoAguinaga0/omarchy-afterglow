@@ -110,6 +110,20 @@ done
 - `lock.json`: hora en 24 h y estilo del aura (`halo`). La fecha sigue el idioma de Omarchy.
 - `looknfeel.lua`: espacios, animaciones, ventana inactiva atenuada y sin borde con una sola ventana. Si el usuario ya tenía cosas propias ahí, mostrale el `.bak` y ofrecé sumarlas al final.
 
+### 5b. Atajos del panel de control (`bindings.lua`)
+
+Super+Ctrl+N, B, A, D y P abren las páginas Wi‑Fi, Bluetooth, Audio, Pantalla y Batería del panel de control en vez de los paneles de Omarchy, que en este diseño no están en la barra. No reemplaces el archivo: agregá solo el bloque de atajos al final, si todavía no está.
+
+```bash
+b=~/.config/hypr/bindings.lua
+bak "$b"
+touch "$b"
+grep -q 'bruno.controlpage' "$b" || sed -n '/^-- Panel de control propio/,$p' "$repo/config/hypr/bindings.lua" >> "$b"
+hyprctl reload >/dev/null; hyprctl configerrors
+```
+
+`hyprctl configerrors` no tiene que mostrar nada.
+
 ### 6. Terminal (`foot.ini`)
 
 Cambiá solo la fuente y el margen; el resto del archivo es del usuario:

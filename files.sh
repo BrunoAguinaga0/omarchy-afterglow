@@ -6,6 +6,7 @@ config_files=(
   omarchy/lock.json     # lock screen options
   hypr/hyprland.lua     # rounded corners
   hypr/looknfeel.lua    # gaps, animations, dimmed inactive window, border rule
+  hypr/bindings.lua     # Super+Ctrl+N/B/A/D/P open the pages of the control panel
   foot/foot.ini         # terminal padding and font fallback
   starship.toml         # prompt in pills
   fastfetch/config.jsonc
