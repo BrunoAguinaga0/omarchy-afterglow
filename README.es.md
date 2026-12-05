@@ -24,19 +24,19 @@ Al pasar el mouse se abre el menú con la portada y los controles. El halo, el b
 
 ### Centro de control
 
-Red, Bluetooth, no molestar, luz nocturna, micrófono, luces de música, volumen y micrófono.
+Wi‑Fi, Bluetooth, no molestar, luz nocturna, micrófono, luces de música, volumen, brillo y batería. La › de cada botón abre su página dentro del mismo panel, y la batería de la barra lleva un rayo mientras carga.
 
-<img src="docs/screenshots/control-crop.webp" width="400" alt="Centro de control">
+<img src="docs/screenshots/control-crop.webp" width="420" alt="Centro de control">
 
-### Paneles de la barra
+### Páginas y paneles
 
-Los íconos de la isla derecha abren los paneles de Omarchy con el mismo vidrio que las islas, con los interruptores y la opción elegida en el color de acento.
+Wi‑Fi, Bluetooth, Audio, Pantalla y Batería son páginas del centro de control (Super+Ctrl+N, B, A, D, P). Rendimiento y Clima son paneles de la barra. Todos llevan el vidrio de las islas, con lo encendido o elegido en el color de acento.
 
-| Audio | Red | Rendimiento |
+| Wi‑Fi | Audio | Rendimiento |
 |---|---|---|
-| ![Panel de audio](docs/screenshots/panel-audio.webp) | ![Panel de red](docs/screenshots/panel-network.webp) | ![Panel de rendimiento](docs/screenshots/panel-performance.webp) |
-| **Bluetooth** | **Pantalla** | **Clima** |
-| ![Panel de Bluetooth](docs/screenshots/panel-bluetooth.webp) | ![Panel de pantalla](docs/screenshots/panel-monitor.webp) | ![Panel del clima](docs/screenshots/panel-weather.webp) |
+| ![Página de Wi‑Fi](docs/screenshots/panel-wifi.webp) | ![Página de audio](docs/screenshots/panel-audio.webp) | ![Panel de rendimiento](docs/screenshots/panel-performance.webp) |
+| **Batería** | **Bluetooth · Pantalla** | **Clima** |
+| ![Página de batería](docs/screenshots/panel-battery.webp) | ![Página de Bluetooth](docs/screenshots/panel-bluetooth.webp) ![Página de pantalla](docs/screenshots/panel-display.webp) | ![Panel del clima](docs/screenshots/panel-weather.webp) |
 
 ### Menú de Super + Espacio
 

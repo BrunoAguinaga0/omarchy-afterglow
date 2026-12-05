@@ -26,19 +26,19 @@ Hovering opens a menu with the cover and controls. The glow, border and buttons 
 
 ### Control center
 
-Network, Bluetooth, do not disturb, night light, microphone, music lights, volume and microphone.
+Wi‑Fi, Bluetooth, do not disturb, night light, microphone, music lights, volume, brightness and battery. The › on each button opens its page inside the same panel, and the battery in the bar gets a bolt while charging.
 
-<img src="docs/screenshots/control-crop.webp" width="400" alt="Control center">
+<img src="docs/screenshots/control-crop.webp" width="420" alt="Control center">
 
-### Bar panels
+### Pages and panels
 
-The icons in the right island open Omarchy's panels in the same glass as the islands, with switches and the chosen option in the accent color.
+Wi‑Fi, Bluetooth, Audio, Display and Battery are pages of the control center (Super+Ctrl+N, B, A, D, P). Performance and Weather are bar panels. All share the islands' glass, with what is on or chosen in the accent color.
 
-| Audio | Network | Performance |
+| Wi‑Fi | Audio | Performance |
 |---|---|---|
-| ![Audio panel](docs/screenshots/panel-audio.webp) | ![Network panel](docs/screenshots/panel-network.webp) | ![Performance panel](docs/screenshots/panel-performance.webp) |
-| **Bluetooth** | **Display** | **Weather** |
-| ![Bluetooth panel](docs/screenshots/panel-bluetooth.webp) | ![Display panel](docs/screenshots/panel-monitor.webp) | ![Weather panel](docs/screenshots/panel-weather.webp) |
+| ![Wi‑Fi page](docs/screenshots/panel-wifi.webp) | ![Audio page](docs/screenshots/panel-audio.webp) | ![Performance panel](docs/screenshots/panel-performance.webp) |
+| **Battery** | **Bluetooth · Display** | **Weather** |
+| ![Battery page](docs/screenshots/panel-battery.webp) | ![Bluetooth page](docs/screenshots/panel-bluetooth.webp) ![Display page](docs/screenshots/panel-display.webp) | ![Weather panel](docs/screenshots/panel-weather.webp) |
 
 ### Super + Space menu
 

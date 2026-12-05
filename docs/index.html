@@ -223,9 +223,9 @@
       <h2><span class="es">Barra en islas</span><span class="en">Island bar</span></h2>
       <span class="eyebrow"><span class="es">arriba · vidrio desenfocado</span><span class="en">top · frosted glass</span></span>
     </div>
-    <div class="barshot"><img src="screenshots/bar.webp" width="1366" height="48"
-      data-alt-es="La barra completa: menú y escritorios numerados con íconos a la izquierda, pastilla de música en el centro, y a la derecha rendimiento, clima, fecha y estado de red, bluetooth y volumen."
-      data-alt-en="The full bar: menu and numbered workspaces with icons on the left, music pill in the middle, and performance, weather, date and network, bluetooth and volume status on the right."
+    <div class="barshot"><img src="screenshots/bar.webp" width="1600" height="50"
+      data-alt-es="La barra completa: menú y escritorios numerados con íconos a la izquierda, pastilla de música en el centro, y a la derecha rendimiento, clima y el centro de control con red, bluetooth, volumen y batería."
+      data-alt-en="The full bar: menu and numbered workspaces with icons on the left, music pill in the middle, and performance, weather and the control center with network, bluetooth, volume and battery on the right."
       alt="La barra completa."></div>
     <div class="bar-anatomy">
       <div><b class="es">izquierda</b><b class="en">left</b><span class="es">Botón del menú y escritorios con una pastilla que se desliza al activo y el ícono de la app abierta en cada uno.</span><span class="en">Menu button and workspaces, with a pill that slides to the active one and the icon of the app open on each.</span></div>
@@ -285,30 +285,30 @@
     </div>
     <div class="split flip">
       <div class="body">
-        <p class="es">Se abre desde la última isla de la derecha. Botones grandes con el color de acento cuando están encendidos y en gris cuando no.</p>
-        <p class="en">Opens from the last island on the right. Large buttons in the accent color when on, and grey when off.</p>
+        <p class="es">Se abre desde la última isla de la derecha, que muestra red, Bluetooth, volumen y batería: al cargar, la batería lleva un rayo y se pinta con el color de acento, y con poca carga se pone roja. Todo se maneja desde acá, sin saltar a otros paneles: la <b>›</b> de cada botón abre su página dentro del mismo panel.</p>
+        <p class="en">Opens from the last island on the right, which shows network, Bluetooth, volume and battery: while charging the battery gets a bolt and turns the accent color, and when low it turns red. Everything is handled here without jumping to other panels: the <b>›</b> on each button opens its page inside the same panel.</p>
         <ul class="es">
-          <li>Red y Bluetooth, con el estado debajo.</li>
-          <li>No molestar y luz nocturna.</li>
-          <li>Micrófono y luces de música.</li>
-          <li>Barras de volumen y micrófono.</li>
-          <li>Accesos a los ajustes de audio y pantalla.</li>
+          <li>Wi‑Fi y Bluetooth: tocar prende o apaga, la › abre la lista de redes o dispositivos.</li>
+          <li>No molestar, luz nocturna, micrófono y luces de música.</li>
+          <li>Barras de volumen y brillo; la › abre Audio y Pantalla.</li>
+          <li>Batería con el tiempo restante y el modo de energía.</li>
+          <li>Super+Ctrl+N, B, A, D y P abren cada página directo.</li>
         </ul>
         <ul class="en">
-          <li>Network and Bluetooth, with their status underneath.</li>
-          <li>Do not disturb and night light.</li>
-          <li>Microphone and music lights.</li>
-          <li>Volume and microphone sliders.</li>
-          <li>Shortcuts to audio and display settings.</li>
+          <li>Wi‑Fi and Bluetooth: a tap turns them on or off, the › opens the list of networks or devices.</li>
+          <li>Do not disturb, night light, microphone and music lights.</li>
+          <li>Volume and brightness sliders; the › opens Audio and Display.</li>
+          <li>Battery with time left and the power mode.</li>
+          <li>Super+Ctrl+N, B, A, D and P open each page directly.</li>
         </ul>
         <div class="files">
           <div class="row"><span class="k">plugin</span><code>bruno.control</code><span class="tag own"><span class="es">propio</span><span class="en">original</span></span></div>
         </div>
       </div>
       <div class="stack shotcol">
-        <img class="shot" src="screenshots/control-crop.webp" width="400" height="372"
-          data-alt-es="Centro de control: seis botones en dos columnas (Red, Bluetooth, No molestar, Luz nocturna, Micrófono, Luces de música), barras de volumen y micrófono al 100 % y accesos a Audio y Pantalla."
-          data-alt-en="Control center: six buttons in two columns (Network, Bluetooth, Do not disturb, Night light, Microphone, Music lights), volume and microphone sliders at 100% and shortcuts to Audio and Display."
+        <img class="shot" src="screenshots/control-crop.webp" width="517" height="487"
+          data-alt-es="Centro de control: seis botones en dos columnas (Wi‑Fi, Bluetooth, No molestar, Luz nocturna, Micrófono, Luces de música), los de Wi‑Fi, Bluetooth y Luz nocturna con una flecha para abrir su página, barras de volumen y brillo, y la batería con el tiempo restante y el modo Ahorro."
+          data-alt-en="Control center: six buttons in two columns (Wi‑Fi, Bluetooth, Do not disturb, Night light, Microphone, Music lights), with an arrow on Wi‑Fi, Bluetooth and Night light to open their page, volume and brightness sliders, and the battery with time left and the Saver mode."
           alt="Centro de control.">
       </div>
     </div>
@@ -317,27 +317,27 @@
   <!-- Paneles -->
   <section class="island" id="paneles">
     <div class="island-head">
-      <h2><span class="es">Paneles de la barra</span><span class="en">Bar panels</span></h2>
+      <h2><span class="es">Páginas y paneles</span><span class="en">Pages and panels</span></h2>
       <span class="eyebrow"><span class="es">vidrio · acento en lo elegido</span><span class="en">glass · accent on the chosen option</span></span>
     </div>
     <div class="body">
-      <p class="es">Los íconos de la isla derecha abren los paneles de Omarchy con el mismo vidrio que las islas: fondo desenfocado al 78 %, borde finito y esquinas de 18 px. Los interruptores encendidos, la salida de audio activa y la opción elegida se marcan con el color de acento, como en el menú.</p>
-      <p class="en">The icons in the right island open Omarchy's panels in the same glass as the islands: a 78% blurred background, a thin border and 18 px corners. Switches that are on, the active audio output and the chosen option are marked in the accent color, as in the menu.</p>
+      <p class="es">Wi‑Fi, Bluetooth, Audio, Pantalla y Batería son páginas del centro de control; por eso la bandeja ya no repite esos íconos. Rendimiento y Clima siguen siendo paneles de la barra. Todos llevan el mismo vidrio que las islas: fondo desenfocado al 78 %, borde finito y esquinas de 18 px. Lo que está encendido o elegido se marca con el color de acento, como en el menú.</p>
+      <p class="en">Wi‑Fi, Bluetooth, Audio, Display and Battery are pages of the control center, so the tray no longer repeats those icons. Performance and Weather are still bar panels. All of them share the islands' glass: a 78% blurred background, a thin border and 18 px corners. Whatever is on or chosen is marked in the accent color, as in the menu.</p>
     </div>
     <div class="panels">
       <figure>
-        <img class="shot" src="screenshots/panel-audio.webp" width="412" height="470"
-          data-alt-es="Panel de audio: interruptor encendido en coral, volumen de salida y entrada, la salida activa resaltada en coral y Spotify como fuente con su propio volumen."
-          data-alt-en="Audio panel: switch on in coral, output and input volume, the active output highlighted in coral and Spotify as a source with its own volume."
-          alt="Panel de audio.">
-        <figcaption><span class="es">Audio</span><span class="en">Audio</span></figcaption>
+        <img class="shot" src="screenshots/panel-wifi.webp" width="517" height="365"
+          data-alt-es="Página de Wi‑Fi: interruptor encendido, la red conectada resaltada con el color de acento, una guardada y dos protegidas con candado (los nombres están difuminados)."
+          data-alt-en="Wi‑Fi page: switch on, the connected network highlighted in the accent color, a saved one and two protected ones with a lock (names are blurred)."
+          alt="Página de Wi‑Fi.">
+        <figcaption>Wi‑Fi</figcaption>
       </figure>
       <figure>
-        <img class="shot" src="screenshots/panel-network.webp" width="408" height="248"
-          data-alt-es="Panel de red: conexión por cable con ping, velocidad y datos transferidos, y botones de proveedor DNS con DHCP elegido."
-          data-alt-en="Network panel: wired connection with ping, speed and data transferred, and DNS provider buttons with DHCP chosen."
-          alt="Panel de red.">
-        <figcaption><span class="es">Red</span><span class="en">Network</span></figcaption>
+        <img class="shot" src="screenshots/panel-audio.webp" width="517" height="495"
+          data-alt-es="Página de audio: salida y entrada elegidas, barras de volumen y micrófono, y una aplicación con su propio volumen."
+          data-alt-en="Audio page: chosen output and input, volume and microphone sliders, and an app with its own volume."
+          alt="Página de audio.">
+        <figcaption>Audio</figcaption>
       </figure>
       <figure>
         <img class="shot" src="screenshots/panel-performance.webp" width="324" height="512"
@@ -347,17 +347,24 @@
         <figcaption><span class="es">Rendimiento</span><span class="en">Performance</span></figcaption>
       </figure>
       <figure>
-        <img class="shot" src="screenshots/panel-bluetooth.webp" width="404" height="176"
-          data-alt-es="Panel de Bluetooth: interruptor encendido en coral y un parlante emparejado."
-          data-alt-en="Bluetooth panel: switch on in coral and a paired speaker."
-          alt="Panel de Bluetooth.">
+        <img class="shot" src="screenshots/panel-battery.webp" width="517" height="437"
+          data-alt-es="Página de batería: 66 % con el tiempo restante y los modos de energía Ahorro, Equilibrado y Rendimiento, con Ahorro elegido."
+          data-alt-en="Battery page: 66% with time left and the Saver, Balanced and Performance power modes, with Saver chosen."
+          alt="Página de batería.">
+        <figcaption><span class="es">Batería</span><span class="en">Battery</span></figcaption>
+      </figure>
+      <figure>
+        <img class="shot" src="screenshots/panel-bluetooth.webp" width="517" height="167"
+          data-alt-es="Página de Bluetooth: interruptor encendido y un dispositivo disponible."
+          data-alt-en="Bluetooth page: switch on and one available device."
+          alt="Página de Bluetooth.">
         <figcaption>Bluetooth</figcaption>
       </figure>
       <figure>
-        <img class="shot" src="screenshots/panel-monitor.webp" width="408" height="268"
-          data-alt-es="Panel de pantalla: tamaño del texto en una barra por pasos y botones de escala 1x y 2x."
-          data-alt-en="Display panel: text size on a stepped slider and 1x and 2x scale buttons."
-          alt="Panel de pantalla.">
+        <img class="shot" src="screenshots/panel-display.webp" width="517" height="233"
+          data-alt-es="Página de pantalla: barra de brillo y botón de luz nocturna encendido."
+          data-alt-en="Display page: brightness slider and night light button on."
+          alt="Página de pantalla.">
         <figcaption><span class="es">Pantalla</span><span class="en">Display</span></figcaption>
       </figure>
       <figure>
