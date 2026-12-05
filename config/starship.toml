@@ -5,25 +5,25 @@ command_timeout = 200
 format = "$directory$git_branch$git_status$character"
 
 [character]
-success_symbol = "[ ❯](bold #f38d70)"
-error_symbol = "[ ✗](bold #fd6883)"
+success_symbol = "[ ❯](bold #ff9f0a)"
+error_symbol = "[ ✗](bold #ff5f4a)"
 
 [directory]
 truncation_length = 2
 truncation_symbol = "…/"
-style = "fg:#f8c0b0 bg:#7c4f43"
-read_only_style = "fg:#f8c0b0 bg:#7c4f43"
-format = "[](fg:#7c4f43)[$path]($style)[$read_only]($read_only_style)[](fg:#7c4f43)"
-repo_root_style = "bold fg:#f8c0b0 bg:#7c4f43"
-repo_root_format = "[](fg:#7c4f43)[$repo_root]($repo_root_style)[$path]($style)[$read_only]($read_only_style)[](fg:#7c4f43)"
+style = "fg:#ffca78 bg:#775016"
+read_only_style = "fg:#ffca78 bg:#775016"
+format = "[](fg:#775016)[$path]($style)[$read_only]($read_only_style)[](fg:#775016)"
+repo_root_style = "bold fg:#ffca78 bg:#775016"
+repo_root_format = "[](fg:#775016)[$repo_root]($repo_root_style)[$path]($style)[$read_only]($read_only_style)[](fg:#775016)"
 
 [git_branch]
-style = "fg:#e6d9db bg:#463e3e"
-format = " [](fg:#463e3e)[$branch]($style)"
+style = "fg:#f5f5f7 bg:#3a3a3c"
+format = " [](fg:#3a3a3c)[$branch]($style)"
 
 [git_status]
-style = "fg:#e6d9db bg:#463e3e"
-format = "[ $all_status$ahead_behind]($style)[](fg:#463e3e)"
+style = "fg:#f5f5f7 bg:#3a3a3c"
+format = "[ $all_status$ahead_behind]($style)[](fg:#3a3a3c)"
 ahead = "⇡${count}"
 diverged = "⇕⇡${ahead_count}⇣${behind_count}"
 behind = "⇣${count}"

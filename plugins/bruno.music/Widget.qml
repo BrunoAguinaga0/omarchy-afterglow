@@ -487,6 +487,17 @@ Panel {
   property rect appsBlock: Qt.rect(0, 0, 0, 0)
   readonly property bool frameWanted: playing && !vertical && lightsOn
 
+  // Each bar's pill frames the workspace on its own monitor, drawn on that
+  // monitor, so every screen gets its own aura (not just the focused one).
+  // Resolved lazily: the widget is placed in the bar after it is created, so
+  // a plain binding on QsWindow.window never sees the bar window.
+  property var hostScreen: null
+  readonly property string hostMonitor: hostScreen ? hostScreen.name : ""
+  function resolveHost() {
+    var w = root.QsWindow ? root.QsWindow.window : null
+    if (w && w.screen && w.screen !== hostScreen) hostScreen = w.screen
+  }
+
   // ── Empty desktop: the music takes the stage ──
   // With no window on the active workspace, the pill grows and the light
   // frame runs along the screen's bottom and sides (not the top, where the
@@ -501,38 +512,48 @@ Panel {
 
   readonly property bool queryWanted: musicOn && !vertical
   function refreshBlock() {
+    resolveHost()
     if (queryWanted && !blockQuery.running) blockQuery.running = true
   }
   onQueryWantedChanged: refreshBlock()
   onFrameWantedChanged: refreshBlock()
+  onHostMonitorChanged: refreshBlock()
+  Timer { interval: 500; running: root.hostScreen === null; repeat: true; onTriggered: root.resolveHost() }
 
   Process {
     id: blockQuery
-    command: ["sh", "-c", "hyprctl -j activeworkspace; echo '\u001e'; hyprctl -j clients; echo '\u001e'; hyprctl -j monitors"]
+    command: ["sh", "-c", "hyprctl -j workspaces; echo '\u001e'; hyprctl -j clients; echo '\u001e'; hyprctl -j monitors"]
     stdout: StdioCollector {
       onStreamFinished: {
         try {
           var parts = text.split("\u001e")
-          var ws = JSON.parse(parts[0])
+          var workspaces = JSON.parse(parts[0])
           var clients = JSON.parse(parts[1])
           var monitors = JSON.parse(parts[2])
-          // Usable area of the workspace's monitor: inside the bar and the outer gap.
+          // This bar's monitor (the focused one until the bar knows its screen).
+          var mon = null
           for (var m = 0; m < monitors.length; m++) {
-            var mon = monitors[m]
-            if (mon.name !== ws.monitor) continue
-            var s = mon.scale || 1, r = mon.reserved || [0, 0, 0, 0], g = Style.gapsOut
-            root.workArea = Qt.rect(mon.x + r[0] + g, mon.y + r[1] + g,
-                                    mon.width / s - r[0] - r[2] - g * 2, mon.height / s - r[1] - r[3] - g * 2)
+            if (root.hostMonitor !== "" ? monitors[m].name === root.hostMonitor : monitors[m].focused) mon = monitors[m]
           }
-          if (ws.hasfullscreen) { root.appsBlock = Qt.rect(0, 0, 0, 0); root.desktopEmpty = false; return }
+          if (!mon) { root.appsBlock = Qt.rect(0, 0, 0, 0); root.desktopEmpty = false; return }
+          var ws = null
+          for (var w = 0; w < workspaces.length; w++)
+            if (workspaces[w].id === mon.activeWorkspace.id) ws = workspaces[w]
+          // Usable area of the monitor, inside the bar and the outer gap, in
+          // the monitor's own coordinates (the frame is drawn on that monitor).
+          var s = mon.scale || 1, r = mon.reserved || [0, 0, 0, 0], g = Style.gapsOut
+          root.workArea = Qt.rect(r[0] + g, r[1] + g,
+                                  mon.width / s - r[0] - r[2] - g * 2, mon.height / s - r[1] - r[3] - g * 2)
+          if (!ws || ws.hasfullscreen) { root.appsBlock = Qt.rect(0, 0, 0, 0); root.desktopEmpty = false; return }
           var x1 = 1e9, y1 = 1e9, x2 = -1e9, y2 = -1e9, n = 0, all = 0
           for (var i = 0; i < clients.length; i++) {
             var c = clients[i]
             if (!c.mapped || c.hidden || c.workspace.id !== ws.id) continue
             all++
             if (c.floating) continue
-            x1 = Math.min(x1, c.at[0]); y1 = Math.min(y1, c.at[1])
-            x2 = Math.max(x2, c.at[0] + c.size[0]); y2 = Math.max(y2, c.at[1] + c.size[1])
+            var cx = c.at[0] - mon.x, cy = c.at[1] - mon.y
+            x1 = Math.min(x1, cx); y1 = Math.min(y1, cy)
+            x2 = Math.max(x2, cx + c.size[0]); y2 = Math.max(y2, cy + c.size[1])
             n++
           }
           root.appsBlock = n > 0 ? Qt.rect(x1, y1, x2 - x1, y2 - y1) : Qt.rect(0, 0, 0, 0)
@@ -567,6 +588,7 @@ Panel {
 
   PanelWindow {
     id: frameLayer
+    screen: root.hostScreen
     readonly property bool on: root.frameWanted && root.frameRect.width > 0
     property real shown: on ? 1 : 0
     Behavior on shown { NumberAnimation { duration: 600; easing.type: Easing.InOutQuad } }
